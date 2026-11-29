@@ -1,11 +1,16 @@
 {
-  "updated": "2026-11-29T15:01:19.629Z",
+  "updated": "2026-11-29T23:40:45.922Z",
   "channels": {
     "ez": {
       "name": "Eyad Zaki",
       "handle": "@Eyadzaki",
-      "subs": "341",
+      "subs": "342",
       "videos": [
+        {
+          "id": "_NRMDkclDEo",
+          "title": "عشان كذا السرقة حرام 😂",
+          "published": "2026-11-29T19:00:17+00:00"
+        },
         {
           "id": "g3t-j0QxlCg",
           "title": "لقيت اللي يشقلب في التريلر 😂",
@@ -40,11 +45,6 @@
           "id": "WIGWclW-D0g",
           "title": "البوتات يبغالهم تربية 😂",
           "published": "2026-11-26T15:00:09+00:00"
-        },
-        {
-          "id": "urVj0UUGUqM",
-          "title": "مسكين الحرامي هذا 😂",
-          "published": "2026-11-25T19:00:33+00:00"
         }
       ]
     },
