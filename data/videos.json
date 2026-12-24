@@ -1,11 +1,16 @@
 {
-  "updated": "2026-12-24T13:12:46.812Z",
+  "updated": "2026-12-24T22:28:11.981Z",
   "channels": {
     "ez": {
       "name": "Eyad Zaki",
       "handle": "@Eyadzaki",
-      "subs": "348",
+      "subs": "349",
       "videos": [
+        {
+          "id": "fW0rMi3zEiY",
+          "title": "أرنولد يترجاني ما أطلق عليه 🔥",
+          "published": "2026-12-24T17:00:14+00:00"
+        },
         {
           "id": "dH_AtYXrwF8",
           "title": "أرنولد غاضب وبراين يقول لك كن مستعداً 🔥",
@@ -40,18 +45,13 @@
           "id": "lHxesc_tr3c",
           "title": "الطيار رمى الشحنة في البحر وعلينا نلمّها 🔥",
           "published": "2026-12-21T11:00:09+00:00"
-        },
-        {
-          "id": "PZwd_mJm2gk",
-          "title": "لماذا دخلت لوسيا السجن؟ 🔥",
-          "published": "2026-12-20T17:00:37+00:00"
         }
       ]
     },
     "bro": {
       "name": "البروبريل",
       "handle": "@brobrayal",
-      "subs": "348",
+      "subs": "349",
       "videos": [
         {
           "id": "lsrXDFj3jg4",
