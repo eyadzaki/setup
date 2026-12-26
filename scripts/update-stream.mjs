@@ -19,7 +19,9 @@ const OUT_META = 'data/stream.json';
 const MIN_BYTES = 15000;            // a 640x360 gameplay frame is ~30-60 KB; title cards are ~10 KB
 const REFRESH_MS = 60 * 60 * 1000;  // while live: a new frame at most this often
 const POINTS = [0.3, 0.42, 0.54, 0.66, 0.78]; // where in a recording to look
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+// Kick's API lets this plain agent through from GitHub's servers; a browser-like one gets a 403.
+const UA = 'Mozilla/5.0 (compatible; eyadzaki-setup-site)';
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const HEADERS = { Accept: 'application/json', 'User-Agent': UA };
 const SCALE = 'scale=640:360:force_original_aspect_ratio=increase,crop=640:360';
 const keep = why => { console.log(`${why}; keeping the current frame.`); process.exit(0); };
@@ -97,9 +99,13 @@ async function rendition(master) {
 async function recordingLink(vod) {
   const uuid = vod.video?.uuid;
   if (!uuid) return null;
-  try {
-    const html = await (await fetch(`https://kick.com/${CHANNEL}/videos/${uuid}`, { headers: { 'User-Agent': UA, Accept: 'text/html' } })).text();
-    const m = /https:(?:\\?\/){2}stream\.kick\.com[^"\\\s]+?master\.m3u8/.exec(html);
-    return m ? m[0].replace(/\\\//g, '/') : null;
-  } catch { return null; }
+  for (const agent of [UA, BROWSER_UA]) {
+    try {
+      const r = await fetch(`https://kick.com/${CHANNEL}/videos/${uuid}`, { headers: { 'User-Agent': agent, Accept: 'text/html' } });
+      if (!r.ok) { console.log(`recording page: ${r.status}`); continue; }
+      const m = /https:(?:\\?\/){2}stream\.kick\.com[^"\\\s]+?master\.m3u8/.exec(await r.text());
+      if (m) return m[0].replace(/\\\//g, '/');
+    } catch (e) { console.log(`recording page: ${e.message}`); }
+  }
+  return null;
 }
